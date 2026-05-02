@@ -11,7 +11,7 @@
 	<groupId>com.example</groupId>
 	<artifactId>demo</artifactId>
 	<version>0.0.1-SNAPSHOT</version>
-	<packaging>war</packaging>
+	<packaging>${my.packaging}</packaging>
 	<name/>
 	<description/>
 	<url/>
@@ -29,7 +29,16 @@
 	</scm>
 	<properties>
 		<java.version>17</java.version>
+		<my.packaging>jar</my.packaging>
 	</properties>
+	<profiles>
+		<profile>
+			<id>build-war</id>
+			<properties>
+				<my.packaging>war</my.packaging>
+			</properties>
+		</profile>
+	</profiles>
 	<dependencies>
 		<dependency>
 			<groupId>org.springframework.boot</groupId>
